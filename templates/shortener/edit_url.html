@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit URL - URL Shortener{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 700px; margin: 2rem auto;">
+    <h2>Edit Short URL</h2>
+    <p style="margin-bottom: 20px;">Update your short URL details.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label for="id_original_url">Original URL</label>
+            {{ form.original_url }}
+            {% if form.original_url.errors %}
+                <ul class="errorlist">
+                    {% for error in form.original_url.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Short Key</label>
+            <input type="text" value="{{ url.short_key }}" disabled style="background-color: #f5f5f5;">
+            <span class="helptext">Short key cannot be changed</span>
+        </div>
+        
+        <div>
+            <label for="id_expires_at">Expiration Date (Optional)</label>
+            {{ form.expires_at }}
+            <span class="helptext">{{ form.expires_at.help_text }}</span>
+            {% if form.expires_at.errors %}
+                <ul class="errorlist">
+                    {% for error in form.expires_at.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn">Update URL</button>
+            <a href="{% url 'shortener:dashboard' %}" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

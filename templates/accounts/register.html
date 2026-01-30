@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - URL Shortener{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 2rem auto;">
+    <h2>Register</h2>
+    <p style="margin-bottom: 20px;">Create a new account to start shortening URLs.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Register</button>
+    </form>
+    
+    <p style="margin-top: 20px;">
+        Already have an account? <a href="{% url 'accounts:login' %}">Login here</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete URL - URL Shortener{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 2rem auto;">
+    <h2>Delete Short URL</h2>
+    <p style="margin-bottom: 20px; color: #e74c3c;">Are you sure you want to delete this short URL? This action cannot be undone.</p>
+    
+    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+        <p><strong>Short URL:</strong> {{ url.short_key }}</p>
+        <p><strong>Original URL:</strong> {{ url.original_url }}</p>
+        <p><strong>Clicks:</strong> {{ url.click_count }}</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'shortener:dashboard' %}" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

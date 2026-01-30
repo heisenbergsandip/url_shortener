@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Short URL - URL Shortener{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 700px; margin: 2rem auto;">
+    <h2>Create Short URL</h2>
+    <p style="margin-bottom: 20px;">Enter a long URL to generate a short link.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label for="id_original_url">Original URL</label>
+            {{ form.original_url }}
+            {% if form.original_url.errors %}
+                <ul class="errorlist">
+                    {% for error in form.original_url.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="id_custom_alias">Custom Alias (Optional)</label>
+            {{ form.custom_alias }}
+            <span class="helptext">{{ form.custom_alias.help_text }}</span>
+            {% if form.custom_alias.errors %}
+                <ul class="errorlist">
+                    {% for error in form.custom_alias.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label for="id_expires_at">Expiration Date (Optional)</label>
+            {{ form.expires_at }}
+            <span class="helptext">{{ form.expires_at.help_text }}</span>
+            {% if form.expires_at.errors %}
+                <ul class="errorlist">
+                    {% for error in form.expires_at.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn">Create Short URL</button>
+            <a href="{% url 'shortener:dashboard' %}" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

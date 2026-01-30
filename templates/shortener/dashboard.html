@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - URL Shortener{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Your Short URLs</h2>
+    <a href="{% url 'shortener:create_url' %}" class="btn">Create New Short URL</a>
+</div>
+
+{% if urls %}
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Short URL</th>
+                <th>Original URL</th>
+                <th>Clicks</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for url in urls %}
+            <tr>
+                <td>
+                    <a href="{% url 'shortener:redirect_url' url.short_key %}" target="_blank">
+                        {{ request.scheme }}://{{ request.get_host }}{% url 'shortener:redirect_url' url.short_key %}
+                    </a>
+                </td>
+                <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                    <a href="{{ url.original_url }}" target="_blank">{{ url.original_url }}</a>
+                </td>
+                <td>{{ url.click_count }}</td>
+                <td>{{ url.created_at|date:"Y-m-d H:i" }}</td>
+                <td>
+                    <a href="{% url 'shortener:qr_code' url.pk %}" target="_blank" style="margin-right: 10px;" title="View QR Code">QR</a>
+                    <a href="{% url 'shortener:edit_url' url.pk %}" style="margin-right: 10px;">Edit</a>
+                    <a href="{% url 'shortener:delete_url' url.pk %}" style="color: #d73a49;">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card">
+    <p>You haven't created any short URLs yet.</p>
+    <p style="margin-top: 10px;">
+        <a href="{% url 'shortener:create_url' %}" class="btn">Create your first short URL</a>
+    </p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Link Expired - URL Shortener{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 2rem auto; text-align: center;">
+    <h2 style="color: #e74c3c;">Link Expired</h2>
+    <p style="margin: 20px 0;">This short URL has expired and is no longer available.</p>
+    
+    <p style="margin-top: 30px;">
+        <a href="{% url 'shortener:dashboard' %}" class="btn">Go to Dashboard</a>
+    </p>
+</div>
+{% endblock %}
